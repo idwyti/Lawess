@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turf Shop</title>
+<meta name="claude:search" content="Shop for in-game turfs, guns and cosmetics. Pick items and a payment method, then copy the order into a Discord ticket. Black design with falling snow.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#f4f7ff;--mut:#98a3bd;--line:#ffffff17;--ice:#8fd3ff;--vio:#a78bfa;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+body{margin:0;background:#000;color:var(--fg);font:15px/1.55 Sora,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 25% 20%,#1d4ed84d,transparent 38%),radial-gradient(circle at 80% 35%,#7c3aed40,transparent 36%),radial-gradient(circle at 50% 90%,#0891b233,transparent 40%);animation:aur 16s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(6%,4%) scale(1.12)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:.6}
+main{max-width:980px;margin:auto;padding:0 18px 24px}
+main>h1{margin:0;padding:88px 0 14px;text-align:center;font-size:clamp(46px,13vw,116px);line-height:1;letter-spacing:-.06em;font-weight:800;background:linear-gradient(100deg,#fff 20%,var(--ice),var(--vio),#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+h1+p{text-align:center;font-size:17px;color:var(--mut);max-width:430px;margin:0 auto 26px}
+.cta{display:flex;justify-content:center;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+.cta a{padding:13px 26px;border-radius:99px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;background:#ffffff0d}
+.cta a:first-child{background:#fff;color:#000;box-shadow:0 0 36px #8fd3ff66}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0;text-align:center;font-size:12px;color:var(--mut)}
+.steps li{border-top:2px solid var(--vio);padding-top:10px}
+h2{font-size:28px;letter-spacing:-.04em;margin:56px 0 16px}
+p{color:var(--mut)}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#list h2{grid-column:1/-1;margin:44px 0 4px}
+.item{position:relative;display:block;padding:20px 16px;border-radius:24px;cursor:pointer;border:1px solid transparent;background:linear-gradient(#0b0f1ae6,#0b0f1ae6) padding-box,linear-gradient(150deg,#ffffff45,#ffffff0a 45%,#a78bfa55) border-box;transition:transform .25s,box-shadow .25s}
+.item:hover{transform:translateY(-4px)}
+.item input{position:absolute;opacity:0}
+.item b{display:block;font-size:15px;padding-right:22px}
+.item strong{display:block;font-size:30px;letter-spacing:-.04em;margin-top:10px;color:var(--ice)}
+.item em{font-style:normal;color:var(--mut);font-size:13px}
+.item ul{list-style:none;padding:10px 0 0;margin:10px 0 0;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.item::after{content:"+";position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.item:has(:checked){background:linear-gradient(#111a33,#171235) padding-box,linear-gradient(135deg,var(--ice),var(--vio)) border-box;box-shadow:0 10px 40px #6d7cff55}
+.item:has(:checked)::after{content:"✓";background:var(--ice);color:#000}
+.item:has(:focus-visible),:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+select,input[type=text],input[type=number],textarea,button,.btn{width:100%;font:inherit;background:#0b0f1acc;color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:15px;margin:6px 0}
+button,.btn{display:block;text-align:center;text-decoration:none;cursor:pointer;font-weight:600}
+#copy{background:linear-gradient(100deg,var(--ice),var(--vio));color:#000;border:0}
+.seg{display:flex;gap:8px}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+#tot{font-size:26px;font-weight:800;color:var(--fg)}
+#bar{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:6;display:block;max-width:600px;margin:0 auto;padding:16px;border-radius:99px;background:#ffffffee;color:#000;font-weight:600;text-align:center;text-decoration:none;box-shadow:0 8px 40px #8fd3ff55}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,body::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.item{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.item:has(:checked){transform:scale(1.03)}
+.item::after,button,.btn,.cta a{transition:transform .2s,background-color .3s,color .3s,box-shadow .3s}
+button:active,.btn:active,.cta a:active,.item:active{transform:scale(.96)}
+#gift:not([hidden]),#paypal:not([hidden]),#pr:not([hidden]){animation:sw .45s cubic-bezier(.2,.8,.2,1)}
+#tot.pop{animation:sw .35s ease-out}
+@keyframes sw{from{opacity:0;transform:translateY(12px)}}
+.social{margin-top:56px;padding:28px 0;border-top:1px solid var(--line);text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<form name="giftcard" method="POST" data-netlify="true" netlify-honeypot="bot" hidden>
+<input type="hidden" name="form-name" value="giftcard"><input name="bot"><input name="order"><input name="method"><input name="type"><input name="amount"><input name="code">
+</form>
+<canvas id="snow"></canvas>
+<main>
+<h1>Lawess #4M</h1>
+<p>Turfs, guns and cosmetics. Pick, pay and claim through a ticket on our Discord.</p>
+<div class="cta"><a href="#list">Browse shop</a><a id="dc2" target="_blank" rel="noopener" href="https://discord.gg/FRpnfUpGu4">Join Discord</a></div>
+<ol class="steps"><li>1. Pick items</li><li>2. Pay</li><li>3. Open a ticket</li></ol>
+<div id="list"></div>
+
+<h2 id="pay">Payment</h2>
+<p id="tot">No items selected.</p>
+<div class="seg" id="seg"></div>
+<select hidden id="met" aria-label="Payment method">
+<option value="robux">Robux (Discord only)</option>
+<option value="gift">Gift card</option>
+<option value="paypal">PayPal</option>
+</select>
+<p id="pr">Robux payments happen on Discord only: open a ticket and send your order.</p>
+<div id="gift" hidden>
+<select id="tipo" aria-label="Gift card type"><option>Amazon IT</option><option>Steam</option><option>Apple</option></select>
+<input id="imp" type="number" min="1" step="0.01" placeholder="Gift card amount">
+<input id="cod" type="text" autocomplete="off" placeholder="Gift card code">
+<button type="button" id="send">Send gift card to seller</button>
+<p id="sent" role="status"></p>
+<p>Your code is sent securely to the seller through this site's form. Then open a ticket with your proof of purchase. No refunds.</p>
+</div>
+<div id="paypal" hidden><a class="btn" id="pp" target="_blank" rel="noopener">Pay with PayPal</a></div>
+
+<h2>Claim your order</h2>
+<p>Copy the message, open a ticket and attach your invoice or proof of payment. No refunds.</p>
+<textarea id="msg" rows="7" readonly aria-label="Ticket message"></textarea>
+<button id="copy">Copy message</button>
+<a class="btn" id="dc" target="_blank" rel="noopener">Open Discord</a>
+<p id="st" role="status"></p>
+<section class="social"><h2>Social</h2><a class="btn" href="https://discord.gg/FRpnfUpGu4" target="_blank" rel="noopener">Discord</a></section>
+</main>
+<a id="bar" href="#pay">Choose your items</a>
+<script>
+// SETTINGS
+const DISCORD = "https://discord.gg/FRpnfUpGu4";   // es. "https://discord.gg/tuocodice"
+const PAYPAL  = "https://www.paypal.me/Angioletto888";   // es. "https://paypal.me/tuonome"
+
+const G = [
+["Turfs",[["Turf Small",200,3,"3 free guns, 1 custom gun, 1 fit, 3 rooms"],["Turf Medium",400,4.99,"8 free guns, 3 custom guns, 1 fit, 5 rooms"],["Turf Large",800,10.99,"11 free guns, 4 custom guns, 1 fit, 3 floors"]]],
+["Guns (spawner or in turf)",[["Semi Auto",400,4.99],["Auto",500,5.99],["Gold",750,9.99]]],
+["Cosmetics",[["Custom Avatar",250,3.5],["Custom Name",200,3],["Custom Level",200,3],["Custom Emoji (1)",100,1.19]]]
+];
+const $ = id => document.getElementById(id), all = [];
+G.forEach(([t,items]) => {
+  $("list").insertAdjacentHTML("beforeend", `<h2>${t}</h2>`);
+  items.forEach(([n,r,d,x]) => {
+    $("list").insertAdjacentHTML("beforeend", `<label class="item"><input type="checkbox" value="${all.length}"><b>${n}</b><strong>$${d.toFixed(2)}</strong><em>or ${r} Robux</em>${x?"<ul><li>"+x.split(", ").join("</li><li>")+"</li></ul>":""}</label>`);
+    all.push({n,r,d});
+  });
+});
+function upd(){
+  const s = [...document.querySelectorAll(".item input:checked")].map(c => all[c.value]);
+  const m = $("met").value;
+  const r = s.reduce((a,i)=>a+i.r,0), d = s.reduce((a,i)=>a+i.d,0).toFixed(2).replace(".",",");
+  const tot = m=="robux" ? r+" Robux" : d+" $";
+  $("tot").textContent = s.length ? "Total: "+tot : "No items selected.";
+  $("bar").textContent = s.length ? s.length+" selected, "+tot+". Go to payment" : "Choose your items";
+  $("gift").hidden = m!="gift"; $("paypal").hidden = m!="paypal"; $("pr").hidden = m!="robux";
+  let t = "Order: "+(s.map(i=>i.n).join(", ")||"-")+"\nTotal: "+tot+"\nPayment: "+$("met").selectedOptions[0].text;
+  if(m=="gift") t += "\nGift card: "+$("tipo").value+"\nAmount: "+($("imp").value||"-")+"\nCode: "+($("cod").value||"-");
+  $("msg").value = t;
+}
+[...$("met").options].forEach(o=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=o.value=="robux"?"Robux":o.text;
+  b.setAttribute("aria-pressed",o.selected);
+  b.onclick=()=>{ $("met").value=o.value; [...$("seg").children].forEach(k=>k.setAttribute("aria-pressed",k==b)); upd(); };
+  $("seg").append(b);
+});
+document.addEventListener("input", upd); document.addEventListener("change", upd); upd();
+$("copy").onclick = async () => {
+  if(!document.querySelector(".item input:checked")){ $("st").textContent="Pick at least one item."; return; }
+  try{ await navigator.clipboard.writeText($("msg").value); $("st").textContent="Message copied."; }
+  catch(e){ $("msg").select(); $("st").textContent="Press and hold the selected text to copy it."; }
+};
+[["dc",DISCORD,"Discord link missing."],["pp",PAYPAL,"PayPal link missing."]].forEach(([id,u,e])=>{
+  if(u) $(id).href=u; else { $(id).href="#"; $(id).onclick=ev=>{ev.preventDefault(); $("st").textContent=e; alertLine(id,e);}; }
+});
+function alertLine(id,e){ $(id).textContent = e; }
+
+document.addEventListener("change",()=>{const t=$("tot");t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");});
+
+$("send").onclick=async()=>{
+  const items=[...document.querySelectorAll(".item input:checked")].map(i=>all[i.value].n).join(", ");
+  const amount=$("imp").value, code=$("cod").value.trim(), out=$("sent");
+  if(!items||!amount||!code){ out.textContent="Pick an item and fill in amount and code."; return; }
+  $("send").disabled=true; out.textContent="Sending...";
+  try{
+    const res=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"giftcard",order:items,method:"Gift card",type:$("tipo").value,amount,code})});
+    if(!res.ok) throw 0;
+    out.textContent="Sent. Now open a ticket on Discord.";
+  }catch(e){ out.textContent="Not sent. Paste the message below into your private ticket."; $("send").disabled=false; }
+};
+$("cod").addEventListener("input",()=>{$("send").disabled=false;});
+
+$("copy").addEventListener("click",()=>{
+  const m=$("met").value, items=[...document.querySelectorAll(".item input:checked")].map(i=>all[i.value].n).join(", ");
+  if(!items||m=="gift") return;
+  fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"giftcard",order:items,method:m})}).catch(()=>{});
+});
+
+const c=$("snow"), x=c.getContext("2d");
+let W,H; const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight}; size(); addEventListener("resize",size);
+const F=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6}));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last=0;
+(function draw(now=0){
+  const k=last?Math.min((now-last)/16.7,3):1; last=now;
+  x.clearRect(0,0,W,H); x.fillStyle="#fff";
+  F.forEach(f=>{ f.y+=f.r*.45*k; f.x+=Math.sin(f.y/40)*.3*k; if(f.y>H){f.y=-4;f.x=Math.random()*W}
+    x.beginPath(); x.arc(f.x,f.y,f.r,0,7); x.fill(); });
+  if(!still) requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
